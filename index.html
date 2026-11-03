@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard Marketing T9 - T10/2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #CFE6F6;
+      --sf: #fff;
+      --ink: #1F2A44;
+      --mute: #6B7A99;
+      --line: #E6EDF5;
+      --m9: #EF4B5B;
+      --m10: #22B573;
+      --ac: #6C63FF;
+      --sh: 0 8px 24px rgba(52, 98, 160, .10);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 14px/1.5 "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -.01em
+    }
+
+    .sub {
+      color: var(--mute);
+      margin: 4px 0 20px
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 36px 0 12px
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: end;
+      padding: 16px 20px;
+      background: var(--sf);
+      border-radius: 18px;
+      box-shadow: var(--sh)
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+      color: var(--mute);
+      gap: 4px
+    }
+
+    select {
+      font: inherit;
+      color: var(--ink);
+      background: #F3F8FD;
+      border: 1px solid #D5E3F2;
+      border-radius: 999px;
+      padding: 8px 16px;
+      min-width: 160px
+    }
+
+    select:focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 2px
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--mute);
+      margin-left: auto;
+      max-width: 300px
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 16px
+    }
+
+    .kpi {
+      background: var(--sf);
+      border-radius: 18px;
+      box-shadow: var(--sh);
+      padding: 16px 18px;
+      min-width: 0;
+      border-top: 5px solid var(--ac)
+    }
+
+    .kpi:nth-child(2) {
+      border-top-color: #1FC8D8
+    }
+
+    .kpi:nth-child(3) {
+      border-top-color: #FFC857
+    }
+
+    .kpi:nth-child(4) {
+      border-top-color: #FF8FAB
+    }
+
+    .kpi:nth-child(5) {
+      border-top-color: #7BD88F
+    }
+
+    .kpi .l {
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .kpi .v {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums
+    }
+
+    .kpi .c {
+      font-size: 12px;
+      color: var(--mute);
+      min-height: 18px
+    }
+
+    .dl {
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .panel {
+      background: var(--sf);
+      border-radius: 18px;
+      box-shadow: var(--sh);
+      padding: 18px;
+      min-width: 0
+    }
+
+    .panel h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 10px
+    }
+
+    .cv {
+      position: relative;
+      width: 100%
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap
+    }
+
+    th:first-child,
+    td:first-child,
+    th:nth-child(2),
+    td:nth-child(2) {
+      text-align: left
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--mute);
+      font-size: 12px
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #fff
+    }
+
+    .t9 {
+      background: var(--m9)
+    }
+
+    .t10 {
+      background: var(--m10)
+    }
+
+    .empty {
+      color: var(--mute);
+      padding: 24px 0;
+      text-align: center
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 12px
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px
+    }
+
+    .lg {
+      font-size: 13px;
+      color: var(--ink);
+      margin: 0 0 10px
+    }
+
+    .lg span {
+      margin-right: 16px
+    }
+
+    @media (max-width:760px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .hint {
+        margin-left: 0;
+        max-width: none
+      }
+
+      h1 {
+        font-size: 23px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Báo cáo Marketing</h1>
+    <p class="sub">Số liệu so sánh tháng 9 và tháng 10/2026 </p>
+    <div class="filters">
+      <label>Tháng<select id="fm">
+          <option value="all">Cả hai tháng</option>
+          <option value="9">Tháng 9</option>
+          <option value="10">Tháng 10</option>
+        </select></label>
+      <label>Thương hiệu<select id="fb"></select></label>
+      <label>Nền tảng<select id="fp"></select></label>
+      <div class="hint">Bộ lọc nền tảng chỉ áp dụng cho phần Social.</div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+
+    <h2>Social theo kênh</h2>
+    <p class="lg" id="lg1"></p>
+    <div class="grid">
+      <div class="panel">
+        <h3>Lượt tiếp cận</h3>
+        <div class="cv" id="w1"><canvas id="c1"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Lượt tương tác</h3>
+        <div class="cv" id="w2"><canvas id="c2"></canvas></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>Chi tiết từng kênh</h3>
+      <div class="scroll">
+        <table id="t1"></table>
+      </div>
+      <div class="note">Lượt tiếp cận là Lượt xem (Facebook, YouTube), Reach (Kira Art Facebook, Instagram, TikTok),
+        vì báo cáo đang dùng hai chỉ số khác nhau. Ô trống nghĩa là báo cáo không có số.</div>
+    </div>
+
+    <h2>Website</h2>
+    <p class="lg" id="lg2"></p>
+    <div class="grid">
+      <div class="panel">
+        <h3>Lượt click</h3>
+        <div class="cv" id="w3"><canvas id="c3"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Lượt hiển thị</h3>
+        <div class="cv" id="w4"><canvas id="c4"></canvas></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="scroll">
+        <table id="t2"></table>
+      </div>
+      <div class="note">Số hiển thị lấy theo số làm tròn. Vị trí trung bình càng nhỏ
+        càng tốt.</div>
+    </div>
+
+    <h2>Design</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Số lượng công việc theo brand và designer</h3>
+        <div class="cv" id="w5"><canvas id="c5"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Số việc theo loại sản phẩm</h3>
+        <div class="cv" id="w6"><canvas id="c6"></canvas></div>
+      </div>
+    </div>
+    <div class="note" id="dn"></div>
+  </main>
+  <script>
+    const D = { "social": [{ "m": 9, "b": "Prime Homes", "p": "Facebook", "posts": 8, "story": null, "design": 8, "video": 0, "views": 74981, "reach": null, "eng": 3451, "fol": 0, "lead": null }, { "m": 9, "b": "Kira Art", "p": "Facebook", "posts": 20, "story": 20, "design": 20, "video": 4, "views": null, "reach": 26615, "eng": 1915, "fol": 11, "lead": null }, { "m": 9, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null }, { "m": 9, "b": "Kira Art", "p": "Instagram", "posts": 20, "story": 21, "design": null, "video": 4, "views": null, "reach": 4600, "eng": 136, "fol": 2, "lead": null }, { "m": 9, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 0, "views": null, "reach": 10900, "eng": 150, "fol": null, "lead": null }, { "m": 9, "b": "Kira Coffee", "p": "Facebook", "posts": 5, "story": null, "design": 4, "video": 1, "views": 1700, "reach": null, "eng": 12, "fol": 33, "lead": null }, { "m": 9, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 5, "video": 4, "views": 4300, "reach": null, "eng": 94, "fol": 3, "lead": null }, { "m": 9, "b": "Econs Group Career", "p": "Facebook", "posts": 6, "story": null, "design": 4, "video": 2, "views": 191, "reach": null, "eng": 7, "fol": 2, "lead": null }, { "m": 10, "b": "Prime Homes", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 7500, "reach": null, "eng": 177, "fol": 171, "lead": 3 }, { "m": 10, "b": "Landscape", "p": "Facebook", "posts": 9, "story": null, "design": 9, "video": null, "views": 708, "reach": null, "eng": 44, "fol": 7, "lead": null }, { "m": 10, "b": "Kira Art", "p": "Facebook", "posts": 17, "story": null, "design": 17, "video": 1, "views": null, "reach": 13440, "eng": 220, "fol": 37, "lead": null }, { "m": 10, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null }, { "m": 10, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 2, "views": null, "reach": 15500, "eng": 170, "fol": null, "lead": null }, { "m": 10, "b": "Kira Coffee", "p": "Facebook", "posts": 12, "story": null, "design": 7, "video": 5, "views": 13700, "reach": null, "eng": 127, "fol": 131, "lead": null }, { "m": 10, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 8, "video": 1, "views": 4100, "reach": null, "eng": 128, "fol": 30, "lead": null }, { "m": 10, "b": "Econs Group Career", "p": "Facebook", "posts": 11, "story": null, "design": 11, "video": null, "views": 4500, "reach": null, "eng": 183, "fol": 16, "lead": null }], "web": [{ "m": 9, "s": "Econs Group", "c": 204, "i": 2820, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Anh)", "c": 134, "i": 9330, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Việt)", "c": 42, "i": 4040, "pos": 6.8 }, { "m": 10, "s": "Econs Group", "c": 146, "i": 2300, "pos": 7.8 }, { "m": 10, "s": "Kira Art (Tiếng Anh)", "c": 117, "i": 10100, "pos": 6 }, { "m": 10, "s": "Kira Art (Tiếng Việt)", "c": 52, "i": 5210, "pos": 6.7 }], "design": [[9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 2], [9, "Ngọc", "Kira Art", "Ấn phẩm/POSM", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Tờ rơi", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Art", "Khác", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Artidio", "Bảng/Biển", 1], [9, "Ngọc", "Kira Artidio", "Thiệp/Thư", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Retouch ảnh", 1], [9, "Ngọc", "Kira Coffee", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Menu", 1], [9, "Khanh", "Prime Homes", "Social post", 1], [9, "Khanh", "Prime Homes", "Bảng/Biển", 1], [9, "Khanh", "Prime Homes", "Khác", 1], [9, "Khanh", "Prime Homes", "Retouch ảnh", 1], [9, "Khanh", "Prime Homes", "Cover/Avatar", 1], [9, "Khanh", "Prime Homes", "Thiệp/Thư", 1], [9, "Khanh", "Landscape", "Social post", 1], [9, "Khanh", "Landscape", "Khác", 1], [9, "Khanh", "Landscape", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Social post", 1], [9, "Khanh", "Econs Group Career", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Ấn phẩm/POSM", 1], [9, "Khanh", "Nguyên Hảo", "Banner", 1], [9, "Khanh", "Nguyên Hảo", "Bảng/Biển", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nội bộ", "Nội bộ", 1]] };
+    const $ = id => document.getElementById(id);
+    const fmt = n => n == null ? "" : Number(n).toLocaleString("vi-VN", { maximumFractionDigits: 1 });
+    const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const reachOf = r => r.views != null ? r.views : r.reach;
+    const sum = (a, f) => { let t = 0, any = false; a.forEach(x => { const v = f(x); if (v != null) { t += v; any = true } }); return any ? t : null };
+    const charts = {};
+    const uniq = a => [...new Set(a)];
+    const brands = uniq([...D.social.map(r => r.b), ...D.design.map(r => r[2])]).sort((a, b) => a.localeCompare(b, "vi"));
+    const plats = uniq(D.social.map(r => r.p));
+    $("fb").innerHTML = '<option value="">Tất cả</option>' + brands.map(b => `<option>${b}</option>`).join("");
+    $("fp").innerHTML = '<option value="">Tất cả</option>' + plats.map(b => `<option>${b}</option>`).join("");
+    ["fm", "fb", "fp"].forEach(i => $(i).addEventListener("change", render));
+
+    function bar(id, wrap, labels, sets, opt = {}) {
+      const old = charts[id]; if (old) old.destroy();
+      const n = labels.length;
+      $(wrap).style.height = n ? Math.max(150, n * (opt.stack ? 30 : sets.length > 1 ? 40 : 30) + 50) + "px" : "0px";
+      if (!n) { return }
+      const tx = css("--mute"), gl = css("--line");
+      charts[id] = new Chart($(id), {
+        type: "bar", data: { labels, datasets: sets }, options: {
+          indexAxis: "y", maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: !!opt.legend, labels: { color: tx, boxWidth: 10 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw)}` } } },
+          scales: { x: { stacked: !!opt.stack, ticks: { color: tx, callback: v => fmt(v) }, grid: { color: gl } }, y: { stacked: !!opt.stack, ticks: { color: tx, autoSkip: false }, grid: { display: false } } }
+        }
+      });
+    }
+    function delta(a, b) {
+      if (a == null || b == null || a === 0) return "";
+      const p = (b - a) / a * 100;
+      return p === 0 ? ' <span class="dl">–</span>' : ` <span class="dl">${p > 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(1).replace(".", ",")}%</span>`;
+    }
+    function render() {
+      const m = $("fm").value, fb = $("fb").value, fp = $("fp").value;
+      const months = m === "all" ? [9, 10] : [+m];
+      const col = { 9: css("--m9"), 10: css("--m10") };
+      const soc = D.social.filter(r => (!fb || r.b === fb) && (!fp || r.p === fp));
+      const by = mm => soc.filter(r => r.m === mm);
+      // KPI
+      const K = [["Lượt tiếp cận", reachOf], ["Lượt tương tác", r => r.eng], ["Follow mới", r => r.fol], ["Bài đăng", r => r.posts], ["Video", r => r.video]];
+      $("kpis").innerHTML = K.map(([l, f]) => {
+        const last = months[months.length - 1], v = sum(by(last), f);
+        let c = "";
+        if (months.length > 1) { const a = sum(by(9), f); c = a == null ? "Tháng 9: chưa có số" : `Tháng 9: ${fmt(a)}` + delta(a, v) }
+        else c = `Tháng ${last}`;
+        return `<div class="kpi"><div class="l">${l}${months.length > 1 ? " (tháng 10)" : ""}</div><div class="v">${v == null ? "—" : fmt(v)}</div><div class="c">${c}</div></div>`
+      }).join("");
+      const lg = `<span><i class="dot" style="background:${col[9]}"></i>Tháng 9 (đỏ)</span><span><i class="dot" style="background:${col[10]}"></i>Tháng 10 (xanh lá)</span>`;
+      $("lg1").innerHTML = $("lg2").innerHTML = m === "all" ? lg : "";
+      // Social charts
+      const key = r => r.b + " / " + r.p;
+      const rows = soc.filter(r => months.includes(r.m));
+      const keys = uniq(rows.map(key));
+      const mk = f => {
+        const tot = k => Math.max(...months.map(mm => sum(rows.filter(r => r.m === mm && key(r) === k), f) || 0));
+        const ks = keys.filter(k => tot(k) > 0).sort((a, b) => tot(b) - tot(a));
+        return [ks, months.map(mm => ({ label: "Tháng " + mm, backgroundColor: col[mm], data: ks.map(k => sum(rows.filter(r => r.m === mm && key(r) === k), f)), borderRadius: 6 }))]
+      };
+      let [l1, s1] = mk(reachOf); bar("c1", "w1", l1, s1);
+      let [l2, s2] = mk(r => r.eng); bar("c2", "w2", l2, s2);
+      $("t1").innerHTML = rows.length ? `<tr><th>Thương hiệu</th><th>Nền tảng</th><th>Tháng</th><th>Bài đăng</th><th>Tiếp cận</th><th>Tương tác</th><th>Tỷ lệ tương tác</th><th>Follow mới</th></tr>` +
+        rows.slice().sort((a, b) => b.m - a.m || (reachOf(b) || 0) - (reachOf(a) || 0)).map(r => {
+          const t = r.eng != null && reachOf(r) ? (r.eng / reachOf(r) * 100).toFixed(1).replace(".", ",") + "%" : "";
+          return `<tr class="${r.m === 9 && m === "all" ? "m9" : ""}"><td>${r.b}</td><td>${r.p}</td><td><span class="tag t${r.m}">T${r.m}</span></td><td>${fmt(r.posts)}</td><td>${fmt(reachOf(r))}</td><td>${fmt(r.eng)}</td><td>${t}</td><td>${fmt(r.fol)}</td></tr>`
+        }).join("") : `<tr><td class="empty">Không có số liệu cho bộ lọc này.</td></tr>`;
+      // Website
+      const web = D.web.filter(r => months.includes(r.m) && (!fb || r.s.startsWith(fb)));
+      const sites = uniq(web.map(r => r.s));
+      const wd = f => months.map(mm => ({ label: "Tháng " + mm, backgroundColor: col[mm], borderRadius: 6, data: sites.map(s => { const r = web.find(x => x.m === mm && x.s === s); return r ? f(r) : null }) }));
+      bar("c3", "w3", sites, wd(r => r.c)); bar("c4", "w4", sites, wd(r => r.i));
+      $("t2").innerHTML = web.length ? `<tr><th>Website</th><th>Tháng</th><th>Click</th><th>Hiển thị</th><th>CTR</th><th>Vị trí TB</th></tr>` +
+        sites.flatMap(s => months.map(mm => {
+          const r = web.find(x => x.m === mm && x.s === s); if (!r) return "";
+          const p = months.length > 1 && mm === 10 ? web.find(x => x.m === 9 && x.s === s) : null;
+          return `<tr class="${mm === 9 && m === "all" ? "m9" : ""}"><td>${s}</td><td><span class="tag t${mm}">T${mm}</span></td><td>${fmt(r.c)}${p ? delta(p.c, r.c) : ""}</td><td>${fmt(r.i)}${p ? delta(p.i, r.i) : ""}</td><td>${(r.c / r.i * 100).toFixed(1).replace(".", ",")}%</td><td>${fmt(r.pos)}${p && p.pos != null ? delta(p.pos, r.pos, true) : ""}</td></tr>`
+        })).join("") : `<tr><td class="empty">Không có số liệu website cho bộ lọc này.</td></tr>`;
+      // Design
+      const des = D.design.filter(r => months.includes(r[0]) && (!fb || r[2] === fb));
+      const bs = uniq(des.map(r => r[2])), ds = uniq(des.map(r => r[1]));
+      const pal = ["#6C63FF", "#FFC857", "#1FC8D8", "#FF8FAB"];
+      const q = a => a.reduce((t, r) => t + r[4], 0);
+      bs.sort((a, b) => q(des.filter(r => r[2] === b)) - q(des.filter(r => r[2] === a)));
+      bar("c5", "w5", bs, ds.map((d, i) => ({ label: d, backgroundColor: pal[i % 4], data: bs.map(b => q(des.filter(r => r[2] === b && r[1] === d)) || null) })), { stack: 1, legend: 1 });
+      const ts = uniq(des.map(r => r[3])).sort((a, b) => q(des.filter(r => r[3] === b)) - q(des.filter(r => r[3] === a)));
+      bar("c6", "w6", ts, [{ label: "Số việc", backgroundColor: "#6C63FF", borderRadius: 6, data: ts.map(t => q(des.filter(r => r[3] === t))) }]);
+      $("dn").textContent = des.length ? "Mỗi công việc tính 1 nếu báo cáo không ghi số lượng. Tháng 10 chưa nhập dữ liệu Design." : "Chưa có dữ liệu Design cho bộ lọc này (tháng 10 chưa nhập).";
+    }
+    render();
+  </script>
+</body>
+
+</html>
