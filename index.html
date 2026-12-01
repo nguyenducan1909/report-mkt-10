@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Report Marketing T10/2026</title>
+  <title>Báo cáo Marketing T9 - T11/2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
@@ -19,6 +19,7 @@
       --line: #E6EDF5;
       --m9: #EF4B5B;
       --m10: #22B573;
+      --m11: #2F80ED;
       --ac: #6C63FF;
       --sh: 0 8px 24px rgba(52, 98, 160, .10);
       box-sizing: border-box;
@@ -238,6 +239,10 @@
       background: var(--m10)
     }
 
+    .t11 {
+      background: var(--m11)
+    }
+
     .empty {
       color: var(--mute);
       padding: 24px 0;
@@ -288,12 +293,13 @@
 <body>
   <main>
     <h1>Báo cáo Marketing</h1>
-    <p class="sub">Số liệu so sánh tháng 9 và tháng 10/2026 </p>
+    <p class="sub"></p>
     <div class="filters">
       <label>Tháng<select id="fm">
           <option value="all">Cả hai tháng</option>
           <option value="9">Tháng 9</option>
           <option value="10">Tháng 10</option>
+          <option value="11">Tháng 11</option>
         </select></label>
       <label>Thương hiệu<select id="fb"></select></label>
       <label>Nền tảng<select id="fp"></select></label>
@@ -318,11 +324,11 @@
       <div class="scroll">
         <table id="t1"></table>
       </div>
-      <div class="note">Lượt tiếp cận là Lượt xem (Facebook, YouTube), Reach (Kira Art Facebook, Instagram, TikTok),
-        vì báo cáo đang dùng hai chỉ số khác nhau. Ô trống nghĩa là báo cáo không có số.</div>
+      <div class="note">Lượt tiếp cận là Lượt xem (Facebook, YouTube) hoặc Reach (Kira Art Facebook, Instagram, TikTok).
+        Ô trống nghĩa là báo cáo không có số.</div>
     </div>
 
-    <h2>Website</h2>
+    <h2>Website và SEO</h2>
     <p class="lg" id="lg2"></p>
     <div class="grid">
       <div class="panel">
@@ -338,14 +344,19 @@
       <div class="scroll">
         <table id="t2"></table>
       </div>
-      <div class="note">Số hiển thị lấy theo số làm tròn. Vị trí trung bình càng nhỏ
-        càng tốt.</div>
+    </div>
+
+    <h2>Quảng cáo</h2>
+    <div class="panel">
+      <div class="scroll">
+        <table id="t3"></table>
+      </div>
     </div>
 
     <h2>Design</h2>
     <div class="grid">
       <div class="panel">
-        <h3>Số lượng công việc theo brand và designer</h3>
+        <h3>Số việc theo thương hiệu và designer</h3>
         <div class="cv" id="w5"><canvas id="c5"></canvas></div>
       </div>
       <div class="panel">
@@ -356,7 +367,7 @@
     <div class="note" id="dn"></div>
   </main>
   <script>
-    const D = { "social": [{ "m": 9, "b": "Prime Homes", "p": "Facebook", "posts": 8, "story": null, "design": 8, "video": 0, "views": 74981, "reach": null, "eng": 3451, "fol": 0, "lead": null }, { "m": 9, "b": "Kira Art", "p": "Facebook", "posts": 20, "story": 20, "design": 20, "video": 4, "views": null, "reach": 26615, "eng": 1915, "fol": 11, "lead": null }, { "m": 9, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null }, { "m": 9, "b": "Kira Art", "p": "Instagram", "posts": 20, "story": 21, "design": null, "video": 4, "views": null, "reach": 4600, "eng": 136, "fol": 2, "lead": null }, { "m": 9, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 0, "views": null, "reach": 10900, "eng": 150, "fol": null, "lead": null }, { "m": 9, "b": "Kira Coffee", "p": "Facebook", "posts": 5, "story": null, "design": 4, "video": 1, "views": 1700, "reach": null, "eng": 12, "fol": 33, "lead": null }, { "m": 9, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 5, "video": 4, "views": 4300, "reach": null, "eng": 94, "fol": 3, "lead": null }, { "m": 9, "b": "Econs Group Career", "p": "Facebook", "posts": 6, "story": null, "design": 4, "video": 2, "views": 191, "reach": null, "eng": 7, "fol": 2, "lead": null }, { "m": 10, "b": "Prime Homes", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 7500, "reach": null, "eng": 177, "fol": 171, "lead": 3 }, { "m": 10, "b": "Landscape", "p": "Facebook", "posts": 9, "story": null, "design": 9, "video": null, "views": 708, "reach": null, "eng": 44, "fol": 7, "lead": null }, { "m": 10, "b": "Kira Art", "p": "Facebook", "posts": 17, "story": null, "design": 17, "video": 1, "views": null, "reach": 13440, "eng": 220, "fol": 37, "lead": null }, { "m": 10, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null }, { "m": 10, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 2, "views": null, "reach": 15500, "eng": 170, "fol": null, "lead": null }, { "m": 10, "b": "Kira Coffee", "p": "Facebook", "posts": 12, "story": null, "design": 7, "video": 5, "views": 13700, "reach": null, "eng": 127, "fol": 131, "lead": null }, { "m": 10, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 8, "video": 1, "views": 4100, "reach": null, "eng": 128, "fol": 30, "lead": null }, { "m": 10, "b": "Econs Group Career", "p": "Facebook", "posts": 11, "story": null, "design": 11, "video": null, "views": 4500, "reach": null, "eng": 183, "fol": 16, "lead": null }], "web": [{ "m": 9, "s": "Econs Group", "c": 204, "i": 2820, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Anh)", "c": 134, "i": 9330, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Việt)", "c": 42, "i": 4040, "pos": 6.8 }, { "m": 10, "s": "Econs Group", "c": 146, "i": 2300, "pos": 7.8 }, { "m": 10, "s": "Kira Art (Tiếng Anh)", "c": 117, "i": 10100, "pos": 6 }, { "m": 10, "s": "Kira Art (Tiếng Việt)", "c": 52, "i": 5210, "pos": 6.7 }], "design": [[9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 2], [9, "Ngọc", "Kira Art", "Ấn phẩm/POSM", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Tờ rơi", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Art", "Khác", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Artidio", "Bảng/Biển", 1], [9, "Ngọc", "Kira Artidio", "Thiệp/Thư", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Retouch ảnh", 1], [9, "Ngọc", "Kira Coffee", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Menu", 1], [9, "Khanh", "Prime Homes", "Social post", 1], [9, "Khanh", "Prime Homes", "Bảng/Biển", 1], [9, "Khanh", "Prime Homes", "Khác", 1], [9, "Khanh", "Prime Homes", "Retouch ảnh", 1], [9, "Khanh", "Prime Homes", "Cover/Avatar", 1], [9, "Khanh", "Prime Homes", "Thiệp/Thư", 1], [9, "Khanh", "Landscape", "Social post", 1], [9, "Khanh", "Landscape", "Khác", 1], [9, "Khanh", "Landscape", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Social post", 1], [9, "Khanh", "Econs Group Career", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Ấn phẩm/POSM", 1], [9, "Khanh", "Nguyên Hảo", "Banner", 1], [9, "Khanh", "Nguyên Hảo", "Bảng/Biển", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nội bộ", "Nội bộ", 1]] };
+    const D = { "social": [{ "m": 9, "b": "Prime Homes", "p": "Facebook", "posts": 8, "story": null, "design": 8, "video": 0, "views": 74981, "reach": null, "eng": 3451, "fol": 0, "lead": null, "hours": null }, { "m": 9, "b": "Kira Art", "p": "Facebook", "posts": 20, "story": 20, "design": 20, "video": 4, "views": null, "reach": 26615, "eng": 1915, "fol": 11, "lead": null, "hours": null }, { "m": 9, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null, "hours": 7.7 }, { "m": 9, "b": "Kira Art", "p": "Instagram", "posts": 20, "story": 21, "design": null, "video": 4, "views": null, "reach": 4600, "eng": 136, "fol": 2, "lead": null, "hours": null }, { "m": 9, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 0, "views": null, "reach": 10900, "eng": 150, "fol": null, "lead": null, "hours": null }, { "m": 9, "b": "Kira Coffee", "p": "Facebook", "posts": 5, "story": null, "design": 4, "video": 1, "views": 1700, "reach": null, "eng": 12, "fol": 33, "lead": null, "hours": null }, { "m": 9, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 5, "video": 4, "views": 4300, "reach": null, "eng": 94, "fol": 3, "lead": null, "hours": null }, { "m": 9, "b": "Econs Group Career", "p": "Facebook", "posts": 6, "story": null, "design": 4, "video": 2, "views": 191, "reach": null, "eng": 7, "fol": 2, "lead": null, "hours": null }, { "m": 10, "b": "Prime Homes", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 7500, "reach": null, "eng": 177, "fol": 171, "lead": 3, "hours": null }, { "m": 10, "b": "Landscape", "p": "Facebook", "posts": 9, "story": null, "design": 9, "video": null, "views": 708, "reach": null, "eng": 44, "fol": 7, "lead": null, "hours": null }, { "m": 10, "b": "Kira Art", "p": "Facebook", "posts": 17, "story": null, "design": 17, "video": 1, "views": null, "reach": 13440, "eng": 220, "fol": 37, "lead": null, "hours": null }, { "m": 10, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 2, "views": 2300, "reach": null, "eng": null, "fol": 4, "lead": null, "hours": 7.7 }, { "m": 10, "b": "Kira Art", "p": "TikTok", "posts": null, "story": null, "design": null, "video": 2, "views": null, "reach": 15500, "eng": 170, "fol": null, "lead": null, "hours": null }, { "m": 10, "b": "Kira Coffee", "p": "Facebook", "posts": 12, "story": null, "design": 7, "video": 5, "views": 13700, "reach": null, "eng": 127, "fol": 131, "lead": null, "hours": null }, { "m": 10, "b": "Kira Artidio", "p": "Facebook", "posts": 9, "story": null, "design": 8, "video": 1, "views": 4100, "reach": null, "eng": 128, "fol": 30, "lead": null, "hours": null }, { "m": 10, "b": "Econs Group Career", "p": "Facebook", "posts": 11, "story": null, "design": 11, "video": null, "views": 4500, "reach": null, "eng": 183, "fol": 16, "lead": null, "hours": null }, { "m": 11, "b": "Prime Homes", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 9903, "reach": null, "eng": 238, "fol": 0, "lead": 0, "hours": null }, { "m": 11, "b": "Landscape", "p": "Facebook", "posts": 12, "story": null, "design": 12, "video": null, "views": 1135, "reach": null, "eng": 35, "fol": 0, "lead": 0, "hours": null }, { "m": 11, "b": "Kira Art", "p": "Facebook", "posts": 15, "story": null, "design": 15, "video": null, "views": null, "reach": 14627, "eng": 314, "fol": null, "lead": null, "hours": null }, { "m": 11, "b": "Kira Art", "p": "YouTube", "posts": null, "story": null, "design": null, "video": 0, "views": 2500, "reach": null, "eng": null, "fol": null, "lead": null, "hours": 25.4 }, { "m": 11, "b": "Kira Coffee", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 5723, "reach": null, "eng": 133, "fol": null, "lead": null, "hours": null }, { "m": 11, "b": "Kira Artidio", "p": "Facebook", "posts": 4, "story": null, "design": 4, "video": null, "views": 1662, "reach": null, "eng": 39, "fol": null, "lead": null, "hours": null }, { "m": 11, "b": "Econs Group Career", "p": "Facebook", "posts": 13, "story": null, "design": 13, "video": null, "views": 11179, "reach": null, "eng": 310, "fol": 10, "lead": null, "hours": null }], "web": [{ "m": 9, "s": "Econs Group", "c": 204, "i": 2820, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Anh)", "c": 134, "i": 9330, "pos": 6.1 }, { "m": 9, "s": "Kira Art (Tiếng Việt)", "c": 42, "i": 4040, "pos": 6.8 }, { "m": 10, "s": "Econs Group", "c": 146, "i": 2300, "pos": 7.8 }, { "m": 10, "s": "Kira Art (Tiếng Anh)", "c": 117, "i": 10100, "pos": 6 }, { "m": 10, "s": "Kira Art (Tiếng Việt)", "c": 52, "i": 5210, "pos": 6.7 }, { "m": 11, "s": "Econs Group", "c": 119, "i": 2640, "pos": 7.8 }, { "m": 11, "s": "Kira Art (Tiếng Anh)", "c": 102, "i": 11000, "pos": 6.6 }, { "m": 11, "s": "Kira Art (Tiếng Việt)", "c": 32, "i": 4550, "pos": 7 }], "design": [[9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 1], [9, "Ngọc", "Kira Art", "Social post", 2], [9, "Ngọc", "Kira Art", "Ấn phẩm/POSM", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Retouch ảnh", 1], [9, "Ngọc", "Kira Art", "Tờ rơi", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Art", "Khác", 1], [9, "Ngọc", "Kira Art", "Standee", 1], [9, "Ngọc", "Kira Artidio", "Bảng/Biển", 1], [9, "Ngọc", "Kira Artidio", "Thiệp/Thư", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [9, "Ngọc", "Kira Artidio", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Retouch ảnh", 1], [9, "Ngọc", "Kira Coffee", "Social post", 1], [9, "Ngọc", "Kira Coffee", "Menu", 1], [9, "Khanh", "Prime Homes", "Social post", 1], [9, "Khanh", "Prime Homes", "Bảng/Biển", 1], [9, "Khanh", "Prime Homes", "Khác", 1], [9, "Khanh", "Prime Homes", "Retouch ảnh", 1], [9, "Khanh", "Prime Homes", "Cover/Avatar", 1], [9, "Khanh", "Prime Homes", "Thiệp/Thư", 1], [9, "Khanh", "Landscape", "Social post", 1], [9, "Khanh", "Landscape", "Khác", 1], [9, "Khanh", "Landscape", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Social post", 1], [9, "Khanh", "Econs Group Career", "Cover/Avatar", 1], [9, "Khanh", "Econs Group Career", "Ấn phẩm/POSM", 1], [9, "Khanh", "Nguyên Hảo", "Banner", 1], [9, "Khanh", "Nguyên Hảo", "Bảng/Biển", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nguyên Hảo", "Logo/Nhận diện", 1], [9, "Khanh", "Nội bộ", "Nội bộ", 1], [11, "Ngọc", "Kira Art", "Social post", 1], [11, "Ngọc", "Kira Art", "Social post", 2], [11, "Ngọc", "Kira Art", "Social post", 1], [11, "Ngọc", "Kira Art", "Social post", 1], [11, "Ngọc", "Kira Art", "Social post", 2], [11, "Ngọc", "Kira Art", "Social post", 1], [11, "Ngọc", "Kira Art", "Social post", 6], [11, "Ngọc", "Kira Art", "Retouch ảnh", 1], [11, "Ngọc", "Kira Art", "Standee", 1], [11, "Ngọc", "Kira Art", "Ấn phẩm/POSM", 1], [11, "Ngọc", "Kira Artidio", "Social post", 1], [11, "Ngọc", "Kira Artidio", "Social post", 2], [11, "Ngọc", "Kira Artidio", "Social post", 2], [11, "Ngọc", "Kira Artidio", "Retouch ảnh", 1], [11, "Ngọc", "Kira Artidio", "Khác", 1], [11, "Ngọc", "Kira Coffee", "Social post", 1], [11, "Ngọc", "Kira Coffee", "Social post", 2], [11, "Ngọc", "Kira Coffee", "Standee", 1], [11, "Quyên", "Prime Homes", "Social post", 1], [11, "Quyên", "Prime Homes", "Retouch ảnh", 1], [11, "Quyên", "Landscape", "Social post", 1], [11, "Quyên", "Landscape", "Khác", 1], [11, "Quyên", "Econs Group Career", "Social post", 1], [11, "Quyên", "Econs Group Career", "Social post", 1], [11, "Quyên", "Nguyên Hảo", "Logo/Nhận diện", 1], [11, "Quyên", "Nguyên Hảo", "Thiệp/Thư", 1], [11, "Quyên", "Nguyên Hảo", "Retouch ảnh", 1], [11, "Quyên", "Nội bộ", "Ấn phẩm/POSM", 1], [11, "Quyên", "Nội bộ", "Bảng/Biển", 1], [11, "Quyên", "Nội bộ", "Khác", 1], [11, "Quyên", "Nội bộ", "Nội bộ", 1], [11, "Quyên", "Nội bộ", "Ấn phẩm/POSM", 1], [11, "Quyên", "Nội bộ", "Khác", 1], [11, "Quyên", "Nội bộ", "Khác", 1]], "ads": [{ "m": 11, "b": "Econs Group Career", "p": "Meta Ads", "cost": 478484, "imp": 369, "clk": 17, "msg": 0 }] };
     const $ = id => document.getElementById(id);
     const fmt = n => n == null ? "" : Number(n).toLocaleString("vi-VN", { maximumFractionDigits: 1 });
     const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -373,7 +384,7 @@
     function bar(id, wrap, labels, sets, opt = {}) {
       const old = charts[id]; if (old) old.destroy();
       const n = labels.length;
-      $(wrap).style.height = n ? Math.max(150, n * (opt.stack ? 30 : sets.length > 1 ? 40 : 30) + 50) + "px" : "0px";
+      $(wrap).style.height = n ? Math.max(150, n * (opt.stack ? 30 : sets.length > 1 ? sets.length * 16 + 16 : 30) + 50) + "px" : "0px";
       if (!n) { return }
       const tx = css("--mute"), gl = css("--line");
       charts[id] = new Chart($(id), {
@@ -391,8 +402,8 @@
     }
     function render() {
       const m = $("fm").value, fb = $("fb").value, fp = $("fp").value;
-      const months = m === "all" ? [9, 10] : [+m];
-      const col = { 9: css("--m9"), 10: css("--m10") };
+      const months = m === "all" ? [9, 10, 11] : [+m];
+      const col = { 9: css("--m9"), 10: css("--m10"), 11: css("--m11") };
       const soc = D.social.filter(r => (!fb || r.b === fb) && (!fp || r.p === fp));
       const by = mm => soc.filter(r => r.m === mm);
       // KPI
@@ -400,11 +411,11 @@
       $("kpis").innerHTML = K.map(([l, f]) => {
         const last = months[months.length - 1], v = sum(by(last), f);
         let c = "";
-        if (months.length > 1) { const a = sum(by(9), f); c = a == null ? "Tháng 9: chưa có số" : `Tháng 9: ${fmt(a)}` + delta(a, v) }
+        if (months.length > 1) { const pv = last - 1, a = sum(by(pv), f); c = a == null ? `Tháng ${pv}: chưa có số` : `Tháng ${pv}: ${fmt(a)}` + delta(a, v) }
         else c = `Tháng ${last}`;
-        return `<div class="kpi"><div class="l">${l}${months.length > 1 ? " (tháng 10)" : ""}</div><div class="v">${v == null ? "—" : fmt(v)}</div><div class="c">${c}</div></div>`
+        return `<div class="kpi"><div class="l">${l}${months.length > 1 ? " (tháng " + last + ")" : ""}</div><div class="v">${v == null ? "—" : fmt(v)}</div><div class="c">${c}</div></div>`
       }).join("");
-      const lg = `<span><i class="dot" style="background:${col[9]}"></i>Tháng 9 (đỏ)</span><span><i class="dot" style="background:${col[10]}"></i>Tháng 10 (xanh lá)</span>`;
+      const lg = `<span><i class="dot" style="background:${col[9]}"></i>Tháng 9 (đỏ)</span><span><i class="dot" style="background:${col[10]}"></i>Tháng 10 (xanh lá)</span><span><i class="dot" style="background:${col[11]}"></i>Tháng 11 (xanh dương)</span>`;
       $("lg1").innerHTML = $("lg2").innerHTML = m === "all" ? lg : "";
       // Social charts
       const key = r => r.b + " / " + r.p;
@@ -430,9 +441,12 @@
       $("t2").innerHTML = web.length ? `<tr><th>Website</th><th>Tháng</th><th>Click</th><th>Hiển thị</th><th>CTR</th><th>Vị trí TB</th></tr>` +
         sites.flatMap(s => months.map(mm => {
           const r = web.find(x => x.m === mm && x.s === s); if (!r) return "";
-          const p = months.length > 1 && mm === 10 ? web.find(x => x.m === 9 && x.s === s) : null;
+          const p = months.length > 1 ? web.find(x => x.m === mm - 1 && x.s === s) : null;
           return `<tr class="${mm === 9 && m === "all" ? "m9" : ""}"><td>${s}</td><td><span class="tag t${mm}">T${mm}</span></td><td>${fmt(r.c)}${p ? delta(p.c, r.c) : ""}</td><td>${fmt(r.i)}${p ? delta(p.i, r.i) : ""}</td><td>${(r.c / r.i * 100).toFixed(1).replace(".", ",")}%</td><td>${fmt(r.pos)}${p && p.pos != null ? delta(p.pos, r.pos, true) : ""}</td></tr>`
         })).join("") : `<tr><td class="empty">Không có số liệu website cho bộ lọc này.</td></tr>`;
+      // Ads
+      const ad = D.ads.filter(r => months.includes(r.m) && (!fb || r.b === fb));
+      $("t3").innerHTML = ad.length ? `<tr><th>Thương hiệu</th><th>Nền tảng</th><th>Tháng</th><th>Chi phí (đ)</th><th>Hiển thị</th><th>Click</th><th>CPC (đ)</th><th>CTR</th><th>Nhắn tin</th></tr>` + ad.map(r => `<tr><td>${r.b}</td><td>${r.p}</td><td><span class="tag t${r.m}">T${r.m}</span></td><td>${fmt(r.cost)}</td><td>${fmt(r.imp)}</td><td>${fmt(r.clk)}</td><td>${r.clk ? fmt(Math.round(r.cost / r.clk)) : ""}</td><td>${r.imp ? (r.clk / r.imp * 100).toFixed(2).replace(".", ",") + "%" : ""}</td><td>${fmt(r.msg)}</td></tr>`).join("") : `<tr><td class="empty">Không có số liệu quảng cáo cho bộ lọc này.</td></tr>`;
       // Design
       const des = D.design.filter(r => months.includes(r[0]) && (!fb || r[2] === fb));
       const bs = uniq(des.map(r => r[2])), ds = uniq(des.map(r => r[1]));
